@@ -1,224 +1,418 @@
+
 console.log(oportunidades[0].titulo);
 
+// ==========================================
+// FUNCIONES GENERALES
+// ==========================================
+
+function normalizarTexto(texto) {
+    return String(texto || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+}
+
 function estaVencida(fechaISO) {
-	if (!fechaISO) {
-		return false;
-	}
+    const fecha = obtenerFechaLimiteValida(fechaISO);
 
-	const partesFecha = fechaISO.split("-").map(Number);
-	const fechaLimite = new Date(partesFecha[0], partesFecha[1] - 1, partesFecha[2]);
-	const fechaActual = new Date();
+    if (fecha === null) return false;
 
-	fechaLimite.setHours(0, 0, 0, 0);
-	fechaActual.setHours(0, 0, 0, 0);
+    const fechaActual = new Date();
+    fechaActual.setHours(0, 0, 0, 0);
 
-	return fechaLimite.getTime() < fechaActual.getTime();
+    return fecha < fechaActual.getTime();
 }
 
 function obtenerFechaLimiteValida(fechaISO) {
-	if (!fechaISO || !/^\d{4}-\d{2}-\d{2}$/.test(fechaISO)) {
-		return null;
-	}
+    if (!fechaISO || !/^\d{4}-\d{2}-\d{2}$/.test(fechaISO)) {
+        return null;
+    }
 
-	const partesFecha = fechaISO.split("-").map(Number);
-	const fechaLimite = new Date(partesFecha[0], partesFecha[1] - 1, partesFecha[2]);
+    const partes = fechaISO.split("-").map(Number);
+    const fecha = new Date(partes[0], partes[1] - 1, partes[2]);
 
-	if (
-		fechaLimite.getFullYear() !== partesFecha[0]
-		|| fechaLimite.getMonth() !== partesFecha[1] - 1
-		|| fechaLimite.getDate() !== partesFecha[2]
-	) {
-		return null;
-	}
+    if (
+        fecha.getFullYear() !== partes[0] ||
+        fecha.getMonth() !== partes[1] - 1 ||
+        fecha.getDate() !== partes[2]
+    ) {
+        return null;
+    }
 
-	return fechaLimite.getTime();
+    return fecha.getTime();
 }
 
-const oportunidadesPorPagina = 6;
-let oportunidadesActuales = [];
-let cantidadOportunidadesVisibles = oportunidadesPorPagina;
+function normalizarModalidad(modalidad) {
+    const texto = normalizarTexto(modalidad);
 
-function renderizarOportunidades() {
-	const seccionDestacadas = document.querySelector("#destacadas");
-	if (!seccionDestacadas) {
-		return;
-	}
+    if (texto.includes("virtual") || texto.includes("online")) {
+        return "online";
+    }
 
-	seccionDestacadas.querySelectorAll("article").forEach(function (articulo) {
-		articulo.remove();
-	});
+    if (
+        texto.includes("hibrida") ||
+        (texto.includes("presencial") && texto.includes("digital"))
+    ) {
+        return "hibrida";
+    }
 
-	const mensajeAnterior = seccionDestacadas.querySelector(".mensaje-sin-resultados");
-	if (mensajeAnterior) {
-		mensajeAnterior.remove();
-	}
+    if (texto.includes("presencial")) {
+        return "presencial";
+    }
 
-	const botonAnterior = seccionDestacadas.querySelector(".ver-mas-oportunidades");
-	if (botonAnterior) {
-		botonAnterior.remove();
-	}
-
-	if (oportunidadesActuales.length === 0) {
-		const mensajeSinResultados = document.createElement("p");
-		mensajeSinResultados.classList.add("mensaje-sin-resultados");
-		mensajeSinResultados.textContent = "No encontramos oportunidades con esos criterios. Probá cambiar los filtros o la búsqueda.";
-		seccionDestacadas.appendChild(mensajeSinResultados);
-		return;
-	}
-
-	oportunidadesActuales.slice(0, cantidadOportunidadesVisibles).forEach(function (oportunidad) {
-		const articulo = document.createElement("article");
-		const oportunidadEstaVencida = estaVencida(oportunidad.fechaLimiteISO);
-
-		const mensajeEstado = oportunidadEstaVencida
-			? "<small class=\"estado-cerrada\">Postulación cerrada</small>"
-			: "<small class=\"estado-abierta\">Postulación abierta</small>";
-
-		if (oportunidadEstaVencida) {
-			articulo.classList.add("oportunidad-cerrada");
-		} else {
-			articulo.classList.add("oportunidad-abierta");
-		}
-
-		articulo.innerHTML = `
-			<span class="categoria">${oportunidad.categoria}</span>
-			<h3>${oportunidad.titulo}</h3>
-			<p class="organizacion">${oportunidad.organizacion}</p>
-			${mensajeEstado}
-			<p class="descripcion">${oportunidad.descripcion}</p>
-			<p class="fecha-limite">Fecha límite: ${oportunidad.fechaLimite}</p>
-			<a href="oportunidad.html?id=${oportunidad.id}" target="_blank" rel="noopener noreferrer">Ver oportunidad →</a>
-		`;
-
-		seccionDestacadas.appendChild(articulo);
-	});
-
-	if (cantidadOportunidadesVisibles < oportunidadesActuales.length) {
-		const botonVerMas = document.createElement("button");
-		botonVerMas.type = "button";
-		botonVerMas.classList.add("ver-mas-oportunidades");
-		botonVerMas.textContent = "Ver más oportunidades";
-		botonVerMas.addEventListener("click", function () {
-			cantidadOportunidadesVisibles = Math.min(
-				cantidadOportunidadesVisibles + oportunidadesPorPagina,
-				oportunidadesActuales.length
-			);
-			renderizarOportunidades();
-		});
-		seccionDestacadas.appendChild(botonVerMas);
-	}
+    return "consultar";
 }
 
-function mostrarOportunidades(listaOportunidades = oportunidades) {
-	oportunidadesActuales = listaOportunidades.slice();
-	cantidadOportunidadesVisibles = oportunidadesPorPagina;
-	renderizarOportunidades();
+function clasificarCosto(costo) {
+    const texto = normalizarTexto(costo);
+
+    if (texto.includes("gratuito") || texto.includes("sin costo")) {
+        return "gratuito";
+    }
+
+    if (
+        texto.includes("usd") ||
+        texto.includes("gs.") ||
+        texto.includes("gs ") ||
+        texto.includes("guaranies") ||
+        texto.includes("con costo") ||
+        texto.includes("pago")
+    ) {
+        return "con-costo";
+    }
+
+    return "desconocido";
 }
 
-const formularioBusqueda = document.querySelector("#explorar form");
-const campoPalabrasClave = document.querySelector("#palabras-clave");
+// ==========================================
+// ELEMENTOS DEL SITIO
+// ==========================================
+
+const seccionDestacadas = document.querySelector("#destacadas");
+const formularioBusqueda = document.querySelector("#formulario-busqueda");
+
 const campoCategoria = document.querySelector("#categoria");
 const campoModalidad = document.querySelector("#modalidad");
 const campoCosto = document.querySelector("#costo");
 const campoEstado = document.querySelector("#estado");
 const campoOrdenar = document.querySelector("#ordenar");
+
+const botonLimpiar = document.querySelector("#limpiar-filtros");
+
 const categoriaDesdeURL = new URLSearchParams(window.location.search).get("categoria");
 
-function normalizarTexto(texto) {
-	return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+// ==========================================
+// TARJETAS DE OPORTUNIDADES
+// ==========================================
+
+const oportunidadesPorPagina = 6;
+
+let oportunidadesActuales = [];
+let cantidadOportunidadesVisibles = oportunidadesPorPagina;
+
+function crearTarjetaOportunidad(oportunidad) {
+    const articulo = document.createElement("article");
+
+    const vencida = estaVencida(oportunidad.fechaLimiteISO);
+    const tieneFecha = obtenerFechaLimiteValida(oportunidad.fechaLimiteISO) !== null;
+
+    articulo.classList.add("tarjeta-oportunidad");
+    articulo.classList.add(vencida ? "oportunidad-cerrada" : "oportunidad-abierta");
+
+    const categoria = document.createElement("span");
+    categoria.className = "categoria";
+    categoria.textContent = oportunidad.categoria || "Oportunidad";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = oportunidad.titulo || "Oportunidad sin título";
+
+    const organizacion = document.createElement("p");
+    organizacion.className = "organizacion";
+    organizacion.textContent = oportunidad.organizacion || "";
+
+    const estado = document.createElement("small");
+
+    if (vencida) {
+        estado.className = "estado-cerrada";
+        estado.textContent = "Postulación cerrada";
+    } else if (tieneFecha) {
+        estado.className = "estado-abierta";
+        estado.textContent = "Postulación abierta";
+    } else {
+        estado.className = "estado-consultar";
+        estado.textContent = "Consultar disponibilidad";
+    }
+
+    const descripcion = document.createElement("p");
+    descripcion.className = "descripcion";
+    descripcion.textContent = oportunidad.descripcion || "";
+
+    const fecha = document.createElement("p");
+    fecha.className = "fecha-limite";
+    fecha.textContent = "Fecha límite: " + (oportunidad.fechaLimite || "Consultar convocatoria");
+
+    const enlace = document.createElement("a");
+    enlace.href = "oportunidad.html?id=" + encodeURIComponent(oportunidad.id);
+    enlace.target = "_blank";
+    enlace.rel = "noopener noreferrer";
+    enlace.textContent = "Ver oportunidad →";
+
+    articulo.appendChild(categoria);
+    articulo.appendChild(titulo);
+    articulo.appendChild(organizacion);
+    articulo.appendChild(estado);
+    articulo.appendChild(descripcion);
+    articulo.appendChild(fecha);
+    articulo.appendChild(enlace);
+
+    return articulo;
 }
+
+// ==========================================
+// BOTÓN VER MÁS
+// ==========================================
+
+function crearBotonVerMas() {
+    if (
+        !seccionDestacadas ||
+        cantidadOportunidadesVisibles >= oportunidadesActuales.length
+    ) {
+        return;
+    }
+
+    const boton = document.createElement("button");
+
+    boton.type = "button";
+    boton.className = "ver-mas-oportunidades";
+    boton.textContent = "Ver más oportunidades";
+
+    boton.addEventListener("click", function () {
+        const cantidadAnterior = cantidadOportunidadesVisibles;
+
+        cantidadOportunidadesVisibles = Math.min(
+            cantidadOportunidadesVisibles + oportunidadesPorPagina,
+            oportunidadesActuales.length
+        );
+
+        const fragmento = document.createDocumentFragment();
+
+        oportunidadesActuales
+            .slice(cantidadAnterior, cantidadOportunidadesVisibles)
+            .forEach(function (oportunidad) {
+                fragmento.appendChild(crearTarjetaOportunidad(oportunidad));
+            });
+
+        boton.remove();
+
+        seccionDestacadas.appendChild(fragmento);
+
+        crearBotonVerMas();
+    });
+
+    seccionDestacadas.appendChild(boton);
+}
+
+// ==========================================
+// MOSTRAR OPORTUNIDADES
+// ==========================================
+
+function renderizarOportunidades() {
+    if (!seccionDestacadas) return;
+
+    seccionDestacadas
+        .querySelectorAll(".tarjeta-oportunidad")
+        .forEach(function (articulo) {
+            articulo.remove();
+        });
+
+    const mensajeAnterior = seccionDestacadas.querySelector(".mensaje-sin-resultados");
+
+    if (mensajeAnterior) {
+        mensajeAnterior.remove();
+    }
+
+    const botonAnterior = seccionDestacadas.querySelector(".ver-mas-oportunidades");
+
+    if (botonAnterior) {
+        botonAnterior.remove();
+    }
+
+    if (oportunidadesActuales.length === 0) {
+        const mensaje = document.createElement("p");
+
+        mensaje.className = "mensaje-sin-resultados";
+        mensaje.textContent = "No encontramos oportunidades con esos criterios. Probá cambiar los filtros.";
+
+        seccionDestacadas.appendChild(mensaje);
+        return;
+    }
+
+    const fragmento = document.createDocumentFragment();
+
+    oportunidadesActuales
+        .slice(0, cantidadOportunidadesVisibles)
+        .forEach(function (oportunidad) {
+            fragmento.appendChild(crearTarjetaOportunidad(oportunidad));
+        });
+
+    seccionDestacadas.appendChild(fragmento);
+
+    crearBotonVerMas();
+}
+
+function mostrarOportunidades(listaOportunidades = oportunidades) {
+    oportunidadesActuales = listaOportunidades.slice();
+
+    cantidadOportunidadesVisibles = oportunidadesPorPagina;
+
+    renderizarOportunidades();
+}
+
+// ==========================================
+// ORDENAR OPORTUNIDADES
+// ==========================================
+
+function ordenarOportunidades(lista, criterio) {
+    const ordenadas = lista.slice();
+
+    if (criterio === "fecha-proxima" || criterio === "fecha-lejana") {
+        ordenadas.sort(function (a, b) {
+            const fechaA = obtenerFechaLimiteValida(a.fechaLimiteISO);
+            const fechaB = obtenerFechaLimiteValida(b.fechaLimiteISO);
+
+            if (fechaA === null && fechaB === null) return 0;
+            if (fechaA === null) return 1;
+            if (fechaB === null) return -1;
+
+            return criterio === "fecha-proxima"
+                ? fechaA - fechaB
+                : fechaB - fechaA;
+        });
+    }
+
+    if (criterio === "alfabetico") {
+        ordenadas.sort(function (a, b) {
+            return normalizarTexto(a.titulo).localeCompare(
+                normalizarTexto(b.titulo),
+                "es"
+            );
+        });
+    }
+
+    return ordenadas;
+}
+
+// ==========================================
+// FILTRAR OPORTUNIDADES
+// ==========================================
 
 if (formularioBusqueda) {
-	formularioBusqueda.addEventListener("submit", function (evento) {
-	evento.preventDefault();
+    formularioBusqueda.addEventListener("submit", function (evento) {
+        evento.preventDefault();
 
-	const textoBuscado = normalizarTexto(campoPalabrasClave.value);
-	const categoriaSeleccionada = normalizarTexto(campoCategoria.value);
-	const modalidadSeleccionada = normalizarTexto(campoModalidad.value);
-	const costoSeleccionado = normalizarTexto(campoCosto.value);
-	const estadoSeleccionado = campoEstado
-		? normalizarTexto(campoEstado.value)
-		: "todas";
-	const ordenarSeleccionado = campoOrdenar
-		? normalizarTexto(campoOrdenar.value)
-		: "predeterminado";
-	const oportunidadesFiltradas = oportunidades.filter(function (oportunidad) {
-		const coincideConTexto = normalizarTexto(oportunidad.titulo).includes(textoBuscado)
-			|| normalizarTexto(oportunidad.organizacion).includes(textoBuscado)
-			|| normalizarTexto(oportunidad.categoria).includes(textoBuscado)
-			|| normalizarTexto(oportunidad.descripcion).includes(textoBuscado);
-		const coincideConCategoria = categoriaSeleccionada === "todas"
-			|| normalizarTexto(oportunidad.categoria) === categoriaSeleccionada;
-		const coincideConModalidad = modalidadSeleccionada === "todas"
-			|| normalizarTexto(oportunidad.modalidad) === modalidadSeleccionada;
-		const costoOportunidad = normalizarTexto(oportunidad.costo);
-		const esGratuita = costoOportunidad === "gratuito"
-			|| costoOportunidad === "sin costo";
-		const coincideConCosto = costoSeleccionado === "todas"
-			|| (costoSeleccionado === "gratuitas" && esGratuita)
-			|| (costoSeleccionado === "con-costo" && !esGratuita);
-		const oportunidadEstaVencida = estaVencida(oportunidad.fechaLimiteISO);
-		const coincideConEstado = estadoSeleccionado === "todas"
-			|| (estadoSeleccionado === "abiertas" && !oportunidadEstaVencida)
-			|| (estadoSeleccionado === "cerradas" && oportunidadEstaVencida);
+        const categoriaSeleccionada = normalizarTexto(
+            campoCategoria?.value || "todas"
+        );
 
-		return coincideConTexto
-			&& coincideConCategoria
-			&& coincideConModalidad
-			&& coincideConCosto
-			&& coincideConEstado;
-	});
-	const oportunidadesOrdenadas = oportunidadesFiltradas.slice();
+        const modalidadSeleccionada = normalizarTexto(
+            campoModalidad?.value || "todas"
+        );
 
-	if (ordenarSeleccionado === "fecha-proxima" || ordenarSeleccionado === "fecha-lejana") {
-		oportunidadesOrdenadas.sort(function (primera, segunda) {
-			const fechaPrimera = obtenerFechaLimiteValida(primera.fechaLimiteISO);
-			const fechaSegunda = obtenerFechaLimiteValida(segunda.fechaLimiteISO);
+        const costoSeleccionado = normalizarTexto(
+            campoCosto?.value || "todas"
+        );
 
-			if (fechaPrimera === null && fechaSegunda === null) {
-				return 0;
-			}
-			if (fechaPrimera === null) {
-				return 1;
-			}
-			if (fechaSegunda === null) {
-				return -1;
-			}
+        const estadoSeleccionado = normalizarTexto(
+            campoEstado?.value || "todas"
+        );
 
-			return ordenarSeleccionado === "fecha-proxima"
-				? fechaPrimera - fechaSegunda
-				: fechaSegunda - fechaPrimera;
-		});
-	} else if (ordenarSeleccionado === "alfabetico") {
-		oportunidadesOrdenadas.sort(function (primera, segunda) {
-			const tituloPrimero = normalizarTexto(primera.titulo);
-			const tituloSegundo = normalizarTexto(segunda.titulo);
+        const ordenarSeleccionado = normalizarTexto(
+            campoOrdenar?.value || "predeterminado"
+        );
 
-			if (tituloPrimero < tituloSegundo) {
-				return -1;
-			}
-			if (tituloPrimero > tituloSegundo) {
-				return 1;
-			}
-			return 0;
-		});
-	}
+        const oportunidadesFiltradas = oportunidades.filter(function (oportunidad) {
 
-		mostrarOportunidades(oportunidadesOrdenadas);
-	});
+            // FILTRO POR CATEGORÍA
+
+            const coincideCategoria =
+                categoriaSeleccionada === "todas" ||
+                normalizarTexto(oportunidad.categoria) === categoriaSeleccionada;
+
+            // FILTRO POR MODALIDAD
+
+            const modalidadOportunidad = normalizarModalidad(oportunidad.modalidad);
+
+            const coincideModalidad =
+                modalidadSeleccionada === "todas" ||
+                modalidadOportunidad === modalidadSeleccionada;
+
+            // FILTRO POR COSTO
+
+            const costoOportunidad = clasificarCosto(oportunidad.costo);
+
+            const coincideCosto =
+                costoSeleccionado === "todas" ||
+                (costoSeleccionado === "gratuitas" && costoOportunidad === "gratuito") ||
+                (costoSeleccionado === "con-costo" && costoOportunidad === "con-costo");
+
+            // FILTRO POR ESTADO
+
+            const vencida = estaVencida(oportunidad.fechaLimiteISO);
+
+            const coincideEstado =
+                estadoSeleccionado === "todas" ||
+                (estadoSeleccionado === "abiertas" && !vencida) ||
+                (estadoSeleccionado === "cerradas" && vencida);
+
+            return (
+                coincideCategoria &&
+                coincideModalidad &&
+                coincideCosto &&
+                coincideEstado
+            );
+        });
+
+        const oportunidadesOrdenadas = ordenarOportunidades(
+            oportunidadesFiltradas,
+            ordenarSeleccionado
+        );
+
+        mostrarOportunidades(oportunidadesOrdenadas);
+    });
 }
 
-if (document.querySelector("#destacadas")) {
-    const categoriaValida = Array.from(campoCategoria.options).some(function (opcion) {
-        return opcion.value === categoriaDesdeURL;
+// ==========================================
+// LIMPIAR FILTROS
+// ==========================================
+
+if (botonLimpiar && formularioBusqueda) {
+    botonLimpiar.addEventListener("click", function () {
+        formularioBusqueda.reset();
+
+        mostrarOportunidades();
     });
+}
+
+// ==========================================
+// CARGA INICIAL Y CATEGORÍA DESDE URL
+// ==========================================
+
+if (seccionDestacadas) {
+    const categoriaValida = campoCategoria &&
+        Array.from(campoCategoria.options).some(function (opcion) {
+            return opcion.value === categoriaDesdeURL;
+        });
 
     if (categoriaValida && formularioBusqueda) {
         campoCategoria.value = categoriaDesdeURL;
-        formularioBusqueda.dispatchEvent(new Event("submit", {
-            bubbles: true,
-            cancelable: true
-        }));
+
+        formularioBusqueda.dispatchEvent(
+            new Event("submit", {
+                bubbles: true,
+                cancelable: true
+            })
+        );
     } else {
         mostrarOportunidades();
     }
