@@ -417,3 +417,160 @@ if (seccionDestacadas) {
         mostrarOportunidades();
     }
 }
+
+ 
+// ==========================================
+// PERSONALIZACIÓN LOCAL Y RECOMENDACIONES
+// ==========================================
+
+const formularioPreferencias = document.querySelector("#formulario-preferencias");
+const panelPersonalizacion = document.querySelector("#personalizacion");
+const botonOmitirPersonalizacion = document.querySelector("#omitir-personalizacion");
+const botonEditarPreferencias = document.querySelector("#editar-preferencias");
+const clavePreferencias = "opy-preferencias-v1";
+
+const equivalenciasIntereses = {
+    "Ciencia y tecnología": ["Ciencia", "Investigación", "Tecnología", "Ingeniería", "Electrónica", "Matemáticas", "Programación", "Habilidades digitales"],
+    "Educación y becas": ["Educación", "Estudios internacionales", "Estudios universitarios", "Becas", "Desarrollo profesional"],
+    "Arte y cultura": ["Arte y cultura", "Música", "Danza", "Cultura", "Historia y patrimonio"],
+    "Liderazgo": ["Liderazgo", "Impacto social", "Desarrollo profesional"],
+    "Emprendimiento": ["Emprendimiento", "Innovación", "Marketing", "Desarrollo profesional"],
+    "Medioambiente": ["Medioambiente", "Sustentabilidad", "Agropecuaria", "Ciencias"],
+    "Comunidad y voluntariado": ["Comunidad y voluntariado", "Impacto social", "Salud"],
+    "Idiomas e intercambios": ["Idiomas", "Intercambio cultural", "Estudios internacionales", "Cultura"]
+};
+
+function leerPreferenciasGuardadas() {
+    try {
+        return JSON.parse(localStorage.getItem(clavePreferencias) || "null");
+    } catch (error) {
+        return null;
+    }
+}
+
+function guardarPreferencias(preferencias) {
+    try {
+        localStorage.setItem(clavePreferencias, JSON.stringify(preferencias));
+        localStorage.removeItem("opy-personalizacion-omitida");
+        return true;
+    } catch (error) {
+        return false;
+    }
+}
+
+function puntuarOportunidad(oportunidad, preferencias) {
+    const temas = (oportunidad.temas || []).map(normalizarTexto);
+    const texto = normalizarTexto([
+        oportunidad.titulo, oportunidad.descripcion, oportunidad.elegibilidad,
+        oportunidad.requisitos, oportunidad.edad, oportunidad.categoria
+    ].join(" "));
+    let puntosInteres = 0;
+
+    (preferencias.intereses || []).forEach(function (interes) {
+        (equivalenciasIntereses[interes] || []).forEach(function (tema) {
+            if (temas.includes(normalizarTexto(tema))) puntosInteres += 2;
+            else if (texto.includes(normalizarTexto(tema))) puntosInteres += 1;
+        });
+    });
+
+    let puntosPerfil = 0;
+    const edadTexto = normalizarTexto(oportunidad.edad + " " + oportunidad.elegibilidad);
+    const estudiosTexto = normalizarTexto(oportunidad.elegibilidad + " " + oportunidad.requisitos);
+
+    if (preferencias.grupoEdad === "menor" && /menor(?:es)? de edad|14 a 15|14 y 15|15 a 17|16 años|17 años|13 a 17/.test(edadTexto)) {
+        puntosPerfil += 2;
+    } else if (preferencias.grupoEdad === "joven" && /18|19|20|21|22|23|24|universitari|educacion media concluida/.test(edadTexto + " " + estudiosTexto)) {
+        puntosPerfil += 2;
+    } else if (preferencias.grupoEdad === "adulto" && /25|26|27|28|29|30|egresad|profesional/.test(edadTexto + " " + estudiosTexto)) {
+        puntosPerfil += 2;
+    }
+
+    if (preferencias.nivelEstudios === "escolar" && /estudiante|colegio|educacion escolar basica|educacion media|bachiller/.test(estudiosTexto)) {
+        puntosPerfil += 2;
+    } else if (preferencias.nivelEstudios === "universitario" && /universitari|estudios de grado|estudiante de grado/.test(estudiosTexto)) {
+        puntosPerfil += 2;
+    } else if (preferencias.nivelEstudios === "egresado" && /egresad|titulo de bachiller|educacion media concluida/.test(estudiosTexto)) {
+        puntosPerfil += 2;
+    } else if (preferencias.nivelEstudios === "formacion" && /curso|capacitacion|formacion|taller|cursillo/.test(texto)) {
+        puntosPerfil += 2;
+    }
+
+    return { total: puntosInteres + puntosPerfil, puntosInteres: puntosInteres, puntosPerfil: puntosPerfil };
+}
+
+function aplicarRecomendaciones(preferencias) {
+    if (!preferencias) return;
+    const ordenadas = oportunidades.slice().sort(function (a, b) {
+        const puntosA = puntuarOportunidad(a, preferencias).total;
+        const puntosB = puntuarOportunidad(b, preferencias).total;
+        return puntosB - puntosA;
+    });
+    const titulo = seccionDestacadas?.querySelector("h2");
+    if (titulo) titulo.textContent = preferencias.intereses.length
+        ? "Oportunidades recomendadas para vos"
+        : "Explorá oportunidades que podrían interesarte";
+    mostrarOportunidades(ordenadas);
+}
+
+function cargarPreferenciasEnFormulario(preferencias) {
+    if (!formularioPreferencias || !preferencias) return;
+    formularioPreferencias.querySelectorAll('input[name="intereses"]').forEach(function (casilla) {
+        casilla.checked = (preferencias.intereses || []).includes(casilla.value);
+    });
+    document.querySelector("#grupo-edad").value = preferencias.grupoEdad || "";
+    document.querySelector("#nivel-estudios").value = preferencias.nivelEstudios || "";
+}
+
+function mostrarFormularioPreferencias() {
+    if (!panelPersonalizacion) return;
+    panelPersonalizacion.classList.remove("personalizacion-compacta");
+    formularioPreferencias.hidden = false;
+    botonEditarPreferencias.hidden = true;
+}
+
+function ocultarFormularioPreferencias() {
+    if (!panelPersonalizacion) return;
+    panelPersonalizacion.classList.add("personalizacion-compacta");
+    formularioPreferencias.hidden = true;
+    botonEditarPreferencias.hidden = false;
+}
+
+if (formularioPreferencias) {
+    const preferenciasGuardadas = leerPreferenciasGuardadas();
+    if (preferenciasGuardadas) {
+        cargarPreferenciasEnFormulario(preferenciasGuardadas);
+        ocultarFormularioPreferencias();
+        aplicarRecomendaciones(preferenciasGuardadas);
+    } else if (localStorage.getItem("opy-personalizacion-omitida") === "true") {
+        ocultarFormularioPreferencias();
+    }
+
+    formularioPreferencias.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        const preferencias = {
+            intereses: Array.from(formularioPreferencias.querySelectorAll('input[name="intereses"]:checked')).map(function (casilla) {
+                return casilla.value;
+            }),
+            grupoEdad: document.querySelector("#grupo-edad").value,
+            nivelEstudios: document.querySelector("#nivel-estudios").value
+        };
+        if (!guardarPreferencias(preferencias)) {
+            alert("No pudimos guardar tus preferencias en este dispositivo. Podés seguir explorando sin personalización.");
+            return;
+        }
+        ocultarFormularioPreferencias();
+        aplicarRecomendaciones(preferencias);
+        document.querySelector("#destacadas")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+}
+
+if (botonOmitirPersonalizacion) {
+    botonOmitirPersonalizacion.addEventListener("click", function () {
+        try { localStorage.setItem("opy-personalizacion-omitida", "true"); } catch (error) {}
+        ocultarFormularioPreferencias();
+    });
+}
+
+if (botonEditarPreferencias) {
+    botonEditarPreferencias.addEventListener("click", mostrarFormularioPreferencias);
+}

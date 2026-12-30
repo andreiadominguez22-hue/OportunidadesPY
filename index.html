@@ -56,6 +56,58 @@
         <p>Becas, concursos, capacitaciones, voluntariados, intercambios y mucho más.</p>
     </section>
 
+
+    <section id="personalizacion" class="panel-personalizacion" aria-labelledby="personalizacion-titulo">
+        <div class="personalizacion-intro">
+            <span class="etiqueta-personalizacion">TU ESPACIO · A TU RITMO</span>
+            <h2 id="personalizacion-titulo">Encontrá oportunidades que conecten con vos</h2>
+            <p>Contanos qué te interesa y te ayudaremos a descubrir opciones relevantes. Podés explorar sin registrarte y cambiar tus preferencias cuando quieras.</p>
+        </div>
+        <form id="formulario-preferencias">
+            <fieldset>
+                <legend>¿Qué temas te interesan?</legend>
+                <p class="ayuda-personalizacion">Elegí uno o varios. Podés modificarlos más adelante.</p>
+                <div class="intereses-grid">
+                    <label><input type="checkbox" name="intereses" value="Ciencia y tecnología"> Ciencia y tecnología</label>
+                    <label><input type="checkbox" name="intereses" value="Educación y becas"> Educación y becas</label>
+                    <label><input type="checkbox" name="intereses" value="Arte y cultura"> Arte y cultura</label>
+                    <label><input type="checkbox" name="intereses" value="Liderazgo"> Liderazgo</label>
+                    <label><input type="checkbox" name="intereses" value="Emprendimiento"> Emprendimiento</label>
+                    <label><input type="checkbox" name="intereses" value="Medioambiente"> Medioambiente</label>
+                    <label><input type="checkbox" name="intereses" value="Comunidad y voluntariado"> Comunidad y voluntariado</label>
+                    <label><input type="checkbox" name="intereses" value="Idiomas e intercambios"> Idiomas e intercambios</label>
+                </div>
+            </fieldset>
+            <div class="datos-preferencias">
+                <div>
+                    <label for="grupo-edad">¿En qué rango de edad estás?</label>
+                    <select id="grupo-edad" name="grupoEdad">
+                        <option value="">Prefiero no indicarlo</option>
+                        <option value="menor">Menos de 18 años</option>
+                        <option value="joven">18 a 24 años</option>
+                        <option value="adulto">25 años o más</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="nivel-estudios">¿Cuál es tu situación educativa?</label>
+                    <select id="nivel-estudios" name="nivelEstudios">
+                        <option value="">Prefiero no indicarlo</option>
+                        <option value="escolar">Estoy en el colegio</option>
+                        <option value="universitario">Estoy en la universidad</option>
+                        <option value="egresado">Ya terminé mis estudios</option>
+                        <option value="formacion">Busco cursos y capacitaciones</option>
+                    </select>
+                </div>
+            </div>
+            <p class="nota-privacidad">Tus preferencias se guardan únicamente en este dispositivo. No pedimos tu nombre ni necesitás crear una cuenta.</p>
+            <div class="acciones-personalizacion">
+                <button type="submit">Guardar y ver mis recomendaciones</button>
+                <button type="button" id="omitir-personalizacion" class="boton-secundario">Ahora no, quiero explorar</button>
+            </div>
+        </form>
+        <button type="button" id="editar-preferencias" class="enlace-editar" hidden>Editar mis preferencias</button>
+    </section>
+
     <section id="categorias" aria-labelledby="categorias-titulo">
         <h2 id="categorias-titulo">Explorá por categoría</h2>
 

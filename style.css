@@ -765,3 +765,116 @@ main > section#como-funciona {
         overflow-wrap: anywhere;
     }
 }
+
+/* ==========================================
+   PERSONALIZACIÓN OPY
+========================================== */
+.panel-personalizacion {
+    background: linear-gradient(135deg, #ecfdf5, #f0fdfa);
+    border: 1px solid #a7f3d0;
+    border-radius: 1.1rem;
+    margin: 2rem auto 0;
+    max-width: 1100px;
+    padding: 2rem;
+}
+.personalizacion-intro { text-align: center; }
+.etiqueta-personalizacion {
+    color: #0f766e;
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+}
+.personalizacion-intro h2 {
+    color: #134e4a;
+    margin: .45rem 0;
+}
+.personalizacion-intro p {
+    color: #475569;
+    margin: 0 auto 1.5rem;
+    max-width: 48rem;
+}
+.panel-personalizacion fieldset {
+    border: 0;
+    margin: 0;
+    padding: 0;
+}
+.panel-personalizacion legend {
+    color: #134e4a;
+    font-weight: 700;
+    margin-bottom: .25rem;
+}
+.ayuda-personalizacion, .nota-privacidad {
+    color: #64748b;
+    font-size: .9rem;
+}
+.intereses-grid {
+    display: grid;
+    gap: .7rem;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    margin: 1rem 0 1.4rem;
+}
+.intereses-grid label {
+    align-items: center;
+    background: #fff;
+    border: 1px solid #d1fae5;
+    border-radius: .7rem;
+    cursor: pointer;
+    display: flex;
+    gap: .65rem;
+    padding: .8rem;
+}
+.intereses-grid input { accent-color: #0f766e; }
+.datos-preferencias {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.datos-preferencias > div { display: flex; flex-direction: column; gap: .4rem; }
+.datos-preferencias label { font-weight: 600; }
+.datos-preferencias select {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: .55rem;
+    font: inherit;
+    min-height: 2.8rem;
+    padding: .65rem;
+}
+.nota-privacidad { margin: 1rem 0; }
+.acciones-personalizacion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+.acciones-personalizacion button {
+    background: #0f766e;
+    border: 0;
+    border-radius: .55rem;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    padding: .8rem 1rem;
+}
+.acciones-personalizacion .boton-secundario {
+    background: #fff;
+    border: 1px solid #0f766e;
+    color: #0f766e;
+}
+.enlace-editar {
+    background: transparent;
+    border: 0;
+    color: #0f766e;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 700;
+    margin-top: .8rem;
+    text-decoration: underline;
+}
+.panel-personalizacion.personalizacion-compacta { padding: 1.25rem 1.5rem; }
+.panel-personalizacion.personalizacion-compacta .personalizacion-intro p { margin-bottom: .3rem; }
+@media (max-width: 600px) {
+    .panel-personalizacion { padding: 1.25rem 1rem; }
+    .datos-preferencias { grid-template-columns: 1fr; }
+    .acciones-personalizacion { flex-direction: column; }
+    .acciones-personalizacion button { width: 100%; min-height: 44px; }
+}
