@@ -1,39 +1,7 @@
 const oportunidades = [
-	{
-  id: 1,
-  titulo: "Opportunity Funds 2027–2028",
-  organizacion: "EducationUSA Paraguay",
-  categoria: "Becas",
-  edad: "Estudiantes de las promociones 2026 y 2027",
-  elegibilidad: "Ciudadanos paraguayos o naturalizados que residan en Paraguay, con promedio mínimo de 4/5, inglés avanzado, participación extracurricular destacada y necesidad de apoyo económico.",
-  requisitos: "Ser estudiante de las promociones indicadas, demostrar solvencia económica limitada, contar con autorización de padres o tutores y tener interés en cursar una carrera universitaria completa en Estados Unidos.",
-  beneficios: "Apoyo para cubrir gastos del proceso de admisión a universidades estadounidenses, exámenes estandarizados, postulaciones y otros costos asociados.",
-  costo: "Gratuito",
-  modalidad: "Asesoramiento y acompañamiento para postular a universidades de Estados Unidos",
-  ubicacion: "Estados Unidos / Paraguay",
-  fechaLimite: "Consultar apertura de la convocatoria 2027–2028",
-  fechaLimiteISO: "",
-  descripcion: "Programa de EducationUSA que acompaña a estudiantes paraguayos sobresalientes que necesitan apoyo económico para afrontar los gastos iniciales del proceso de postulación a universidades estadounidenses.",
-  enlace: "https://educationusa.org.py/fondos-oportunidad/"
-},
 	
-		{
-	id: 2,
-	titulo: "Postulación UWC Paraguay 2027–2029",
-	organizacion: "UWC Paraguay",
-	categoria: "Becas",
-	edad: "Consultar criterios de elegibilidad",
-	elegibilidad: "Estudiantes paraguayos que cumplan con los criterios de elegibilidad de UWC Paraguay para la convocatoria 2027–2029.",
-	requisitos: "Completar la postulación en línea, presentar información académica y extracurricular, responder las preguntas y ensayos requeridos, presentar referencias y documentos solicitados, y contar con permiso de padre, madre o tutor legal.",
-	beneficios: "Oportunidad de estudiar en uno de los colegios UWC durante el período 2027–2029. La plaza puede contar con financiamiento total o parcial según la necesidad económica demostrada.",
-	costo: "Consultar convocatoria oficial",
-	modalidad: "Presencial",
-	ubicacion: "Colegio UWC asignado internacionalmente",
-	fechaLimite: "27 de noviembre de 2026",
-	fechaLimiteISO: "2026-11-27",
-	descripcion: "Proceso de selección de UWC Paraguay para estudiantes que buscan realizar una experiencia educativa internacional en los Colegios del Mundo Unido durante el período 2027–2029.",
-	enlace: "https://py.uwc.org/como-aplicar/"
-},
+	
+		
 	
 
 {
@@ -54,60 +22,12 @@ const oportunidades = [
 	enlace: "https://wa.link/mv7d9x"
 },
 
-{
-	id: 4,
-	titulo: "Becas BECAL para Maestrías Nacionales 2026",
-	organizacion: "Programa Nacional de Becas Carlos Antonio López (BECAL)",
-	categoria: "Becas",
-	edad: "Consultar criterios de elegibilidad en las bases oficiales.",
-	elegibilidad: "Personas que cumplan los requisitos de la convocatoria para maestrías académicas en Paraguay, según la modalidad y el sector correspondiente.",
-	requisitos: "Cumplir los requisitos académicos, documentales y de elegibilidad establecidos en la Guía de Bases y Condiciones. Consultar las condiciones específicas para postulantes del sector público y privado.",
-	beneficios: "Financiamiento de becas para cursar programas de maestría nacional, conforme a las condiciones y los beneficios establecidos en las bases oficiales.",
-	costo: "Consultar bases oficiales",
-	modalidad: "Presencial",
-	ubicacion: "Paraguay",
-	fechaLimite: "18 de diciembre de 2026, 15:00",
-	fechaLimiteISO: "2026-12-18",
-	descripcion: "Convocatoria de BECAL para apoyar la formación de capital humano avanzado mediante estudios de maestría en instituciones de educación superior de Paraguay. Los postulantes deben revisar las líneas disponibles y las condiciones específicas de su sector.",
-	enlace: "https://becal.gov.py/posgrados-en-paraguay-autogestionadas/"
-},
+
 
 	
-{
-	id: 5,
-	titulo: "Becas BECAL para Doctorados Nacionales 2026",
-	organizacion: "Programa Nacional de Becas Carlos Antonio López (BECAL)",
-	categoria: "Becas",
-	edad: "Consultar criterios de elegibilidad en las bases oficiales.",
-	elegibilidad: "Personas que cumplan los requisitos académicos y de admisión para cursar un doctorado en Paraguay, conforme a las áreas y condiciones de la convocatoria.",
-	requisitos: "Cumplir los requisitos de titulación, admisión universitaria, programa académico y documentación establecidos en la Guía de Bases y Condiciones. Revisar los criterios específicos de la convocatoria.",
-	beneficios: "Financiamiento de becas para estudios doctorales nacionales, de acuerdo con las condiciones aprobadas por BECAL.",
-	costo: "Consultar bases oficiales",
-	modalidad: "Presencial",
-	ubicacion: "Paraguay",
-	fechaLimite: "18 de diciembre de 2026, 15:00",
-	fechaLimiteISO: "2026-12-18",
-	descripcion: "Convocatoria para la formación doctoral en instituciones paraguayas. Busca fortalecer la investigación, la docencia y la generación de conocimiento en áreas relevantes para el desarrollo nacional. Consultar las bases para verificar los programas elegibles y el financiamiento.",
-	enlace: "https://becal.gov.py/posgrados-en-paraguay-autogestionadas/"
-},
 
-{
-	id: 6,
-	titulo: "Becas BECAL para Especializaciones Nacionales 2026",
-	organizacion: "Programa Nacional de Becas Carlos Antonio López (BECAL)",
-	categoria: "Becas",
-	edad: "Consultar criterios de elegibilidad en las bases oficiales.",
-	elegibilidad: "Trabajadores elegibles del sector público y privado que cumplan los requisitos de la convocatoria. Algunas modalidades exigen al menos dos años de antigüedad laboral y vinculación de los estudios con el trabajo desempeñado.",
-	requisitos: "Cumplir los requisitos de experiencia laboral, situación profesional, relación del programa con las funciones desempeñadas y documentación exigida en las bases. Las condiciones varían según la modalidad.",
-	beneficios: "Apoyo financiero para formación especializada de corta duración, conforme a las condiciones de la convocatoria.",
-	costo: "Consultar bases oficiales",
-	modalidad: "Consultar programa elegido",
-	ubicacion: "Paraguay",
-	fechaLimite: "18 de diciembre de 2026, 15:00",
-	fechaLimiteISO: "2026-12-18",
-	descripcion: "Convocatoria de BECAL destinada a fortalecer las capacidades profesionales mediante programas de especialización nacional. Incluye modalidades para trabajadores del sector público y privado, cada una con criterios específicos de elegibilidad.",
-	enlace: "https://becal.gov.py/especializaciones-nacionales/"
-},
+
+
 
 {
 	id: 7,
@@ -128,74 +48,10 @@ const oportunidades = [
 },
 
 
-{
-    id: 8,
-    titulo: "Guardianes del Patrimonio 2026",
-    organizacion: "Programa Guardianes del Patrimonio",
-    categoria: "Concursos",
-    edad: "Estudiantes de 7 a 18 años.",
-    elegibilidad: "Estudiantes de instituciones educativas de Paraguay que cumplan las condiciones de participación.",
-    requisitos: "Consultar las bases oficiales, el procedimiento de inscripción y las condiciones para desarrollar el proyecto en Minecraft Education.",
-    beneficios: "Capacitaciones, recorridos por el Centro Histórico de Asunción y acompañamiento para desarrollar proyectos sobre patrimonio cultural.",
-    costo: "Consultar convocatoria.",
-    modalidad: "Presencial y digital",
-    ubicacion: "Paraguay, con actividades vinculadas al Centro Histórico de Asunción.",
-    fechaLimite: "6 de noviembre de 2026 (verificar)",
-    fechaLimiteISO: "2026-11-06",
-    descripcion: "Iniciativa que invita a estudiantes a investigar, valorar y recrear el patrimonio histórico y cultural mediante herramientas digitales y Minecraft Education.",
-    enlace: "https://mediosdelestado.gov.py/ip/2026/09/19/guardianes-del-patrimonio-2026-convoca-a-estudiantes-de-todo-el-pais/"
-},
-{
-    id: 9,
-    titulo: "Concurso de Becas UAA 2027",
-    organizacion: "Universidad Autónoma de Asunción (UAA)",
-    categoria: "Becas",
-    edad: "Estudiantes del último año de la Educación Media, según las bases.",
-    elegibilidad: "Estudiantes que cumplan las condiciones académicas y de participación establecidas por la universidad.",
-    requisitos: "Consultar las bases del concurso, los documentos solicitados y las carreras habilitadas.",
-    beneficios: "Posibilidad de acceder a becas universitarias completas o parciales, según los resultados y las condiciones del concurso.",
-    costo: "Consultar las bases oficiales.",
-    modalidad: "Según el concurso y la carrera.",
-    ubicacion: "Asunción, Paraguay.",
-    fechaLimite: "30 de noviembre de 2026 (verificar)",
-    fechaLimiteISO: "2026-11-30",
-    descripcion: "Concurso dirigido a estudiantes que están finalizando la Educación Media y desean acceder a oportunidades de apoyo económico para continuar sus estudios universitarios.",
-    enlace: "https://www.uaa.edu.py/"
-},
-{
-    id: 10,
-    titulo: "Beca de viaje IFORS — ELAVIO 2027",
-    organizacion: "International Federation of Operational Research Societies (IFORS)",
-    categoria: "Becas",
-    edad: "Según las condiciones de la convocatoria.",
-    elegibilidad: "Estudiantes de posgrado e investigadores que cumplan el perfil académico requerido.",
-    requisitos: "Consultar las bases, los documentos académicos y las condiciones de participación en ELAVIO 2027.",
-    beneficios: "Apoyo para pasaje aéreo, alojamiento y alimentación, sujeto a las condiciones de la beca. La convocatoria menciona una inscripción de USD 50.",
-    costo: "Inscripción indicada de USD 50. Verificar otros gastos.",
-    modalidad: "Presencial",
-    ubicacion: "Montevideo, Uruguay.",
-    fechaLimite: "22 de noviembre de 2026 (verificar)",
-    fechaLimiteISO: "2026-11-22",
-    descripcion: "Beca de viaje para facilitar la participación en la Escuela Latinoamericana de Investigación Operativa ELAVIO 2027, dirigida a perfiles académicos vinculados con la investigación y los estudios de posgrado.",
-    enlace: "https://humanidades.uni.edu.py/convocatoria-internacional-beca-ifors-elavio-2027/"
-},
-{
-    id: 11,
-    titulo: "Becas de Excelencia del Gobierno Suizo 2027–2028",
-    organizacion: "Gobierno de Suiza",
-    categoria: "Becas",
-    edad: "Según el programa de investigación o doctorado.",
-    elegibilidad: "Investigadores y postulantes a doctorados que cumplan los requisitos académicos y cuenten con la aceptación correspondiente de una institución o supervisor en Suiza.",
-    requisitos: "Contar con la formación académica requerida, documentación completa y los avales establecidos en las bases oficiales.",
-    beneficios: "Financiamiento para programas de investigación y doctorado, de acuerdo con la modalidad.",
-    costo: "Consultar las condiciones oficiales.",
-    modalidad: "Presencial",
-    ubicacion: "Suiza.",
-    fechaLimite: "24 de noviembre de 2026 (verificar)",
-    fechaLimiteISO: "2026-11-24",
-    descripcion: "Programa de becas de excelencia para investigadores y académicos interesados en desarrollar estudios de investigación o doctorado en instituciones suizas.",
-    enlace: "https://becas.mef.gov.py/cooperacion/beca/datalle293/activo"
-},
+
+
+
+
 {
     id: 12,
     titulo: "Jóvenes Conectados",
@@ -264,40 +120,8 @@ const oportunidades = [
     descripcion: "Herramienta de intermediación laboral destinada a conectar a jóvenes con empresas y oportunidades de primer empleo formal.",
     enlace: "https://emplea.mtess.gov.py/"
 },
-{
-    id: 16,
-    titulo: "Friends of Paraguay — Ciclo de Subvenciones 2026",
-    organizacion: "Friends of Paraguay",
-    categoria: "Concursos",
-    edad: "No aplica como convocatoria individual; dirigida a organizaciones elegibles.",
-    elegibilidad: "Organizaciones y comités comunitarios que cumplan los criterios establecidos en las bases.",
-    requisitos: "Presentar un proyecto comunitario y la documentación solicitada por la organización convocante.",
-    beneficios: "Posibilidad de obtener financiación de hasta G. 8.000.000 para proyectos con impacto social, económico o sanitario.",
-    costo: "Consultar las bases oficiales.",
-    modalidad: "Presentación de proyectos.",
-    ubicacion: "Paraguay.",
-    fechaLimite: "10 de noviembre de 2026 (verificar)",
-    fechaLimiteISO: "2026-11-10",
-    descripcion: "Convocatoria de subvenciones destinada a apoyar iniciativas comunitarias que generen un impacto positivo en Paraguay.",
-    enlace: "https://friendsofparaguay.org/2026-grant-cycle/"
-},
-{
-  id: 17,
-  titulo: "Becas de la Gobernación de Central 2027",
-  organizacion: "Gobernación del Departamento Central",
-  categoria: "Becas",
-  edad: "Consultar condiciones oficiales",
-  elegibilidad: "Personas que cumplan los requisitos establecidos por la Gobernación del Departamento Central para el programa de becas 2027.",
-  requisitos: "Consultar las condiciones y temarios publicados por la Gobernación. Verificar los requisitos académicos, de residencia y documentación antes de postular.",
-  beneficios: "Cobertura de matrícula, cuotas mensuales y derechos de exámenes ordinarios en universidades e institutos en convenio.",
-  costo: "Gratuito",
-  modalidad: "Postulación en línea",
-  ubicacion: "Departamento Central, Paraguay",
-  fechaLimite: "Del 7 al 13 de diciembre de 2026",
-  fechaLimiteISO: "2026-12-13",
-  descripcion: "Programa de becas de la Gobernación de Central para apoyar el acceso de jóvenes a la educación superior durante el año 2027.",
-  enlace: "https://central.gov.py/2026/11/04/becas-2027-condiciones-y-requisitos-para-postular/"
-},
+
+
 {
   id: 18,
   titulo: "Curso de Cocina Navideña",
