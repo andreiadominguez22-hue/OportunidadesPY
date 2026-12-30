@@ -71,21 +71,21 @@ const oportunidades = [
 },
 {
     id: 13,
-    titulo: "Cursos gratuitos de SINAFOCAL",
+    titulo: "Cursos autogestionados 2027 — SINAFOCAL",
     organizacion: "Sistema Nacional de Formación y Capacitación Laboral (SINAFOCAL)",
     categoria: "Capacitaciones",
-    edad: "Desde los 15 años, según el curso.",
-    elegibilidad: "Personas interesadas que cumplan los requisitos particulares de cada capacitación.",
-    requisitos: "Registrarse en la plataforma y revisar las condiciones de inscripción de cada curso.",
-    beneficios: "Acceso a capacitaciones en habilidades digitales, educación financiera, atención al cliente, liderazgo y otras áreas.",
-    costo: "Gratuito en los cursos ofrecidos como tales.",
-    modalidad: "Virtual",
+    edad: "Según los requisitos de cada curso.",
+    elegibilidad: "Personas interesadas que cumplan las condiciones de inscripción de cada capacitación disponible en la plataforma.",
+    requisitos: "Ingresar a la plataforma oficial, revisar los cursos habilitados y completar el registro que corresponda.",
+    beneficios: "Acceso a cursos autogestionados y contenidos de formación en competencias laborales, habilidades transversales y emprendimiento. La oferta y los requisitos varían según el curso.",
+    costo: "Consultar las condiciones de cada curso; la oferta institucional incluye capacitaciones gratuitas.",
+    modalidad: "Virtual y autogestionada; otras capacitaciones de SINAFOCAL pueden tener distintas modalidades.",
     ubicacion: "Paraguay.",
     fechaLimite: "Inscripción según disponibilidad de cada curso",
     fechaLimiteISO: "",
-    descripcion: "Plataforma de formación que ofrece cursos para desarrollar competencias personales, digitales y laborales. La disponibilidad y los requisitos pueden variar entre cursos.",
-    enlace: "https://app.sinafocal.gov.py/es/"
-},
+    descripcion: "Plataforma oficial de formación de SINAFOCAL que ya presenta una sección de cursos autogestionados 2027. Revisá el catálogo para conocer los contenidos disponibles, requisitos y cupos.",
+    enlace: "https://cursos.sinafocal.gov.py/"
+}
 {
     id: 14,
     titulo: "Campus Virtual MITIC — Cursos gratuitos de tecnología",
@@ -102,7 +102,7 @@ const oportunidades = [
     fechaLimiteISO: "",
     descripcion: "Plataforma estatal de formación virtual del MITIC. Su oferta incluye cursos autogestionados sobre programación, herramientas digitales, inteligencia artificial, análisis de datos y seguridad digital. La disponibilidad puede variar.",
     enlace: "https://cursos.gov.py/"
-}
+},
 {
     id: 15,
     titulo: "EmpleaPy Joven",
@@ -122,58 +122,6 @@ const oportunidades = [
 },
 
 
-{
-  id: 18,
-  titulo: "Curso de Cocina Navideña",
-  organizacion: "SNPP",
-  categoria: "Capacitaciones",
-  edad: "Desde 15 años",
-  elegibilidad: "Personas de 15 años en adelante, sujetas a disponibilidad de cupos.",
-  requisitos: "Consultar inscripción y disponibilidad directamente en el portal del SNPP.",
-  beneficios: "Capacitación gratuita de 80 horas en cocina navideña.",
-  costo: "Gratuito",
-  modalidad: "Presencial",
-  ubicacion: "Coronel Bogado, Itapúa",
-  fechaLimite: "Consultar disponibilidad de cupos",
-  fechaLimiteISO: "",
-  descripcion: "Curso presencial del SNPP para aprender técnicas de preparación de alimentos y productos gastronómicos de temporada navideña.",
-  enlace: "https://identidad.mtess.gov.py/cursos_disponibles_identidad/cursos_disponibles_view.php?editid1=83610"
-},
-{
-  id: 19,
-  titulo: "Bobinado de Motores Monofásicos",
-  organizacion: "SNPP",
-  categoria: "Capacitaciones",
-  edad: "Desde 18 años",
-  elegibilidad: "Personas de 18 años en adelante.",
-  requisitos: "Consultar requisitos de inscripción y disponibilidad de plazas en el portal del SNPP.",
-  beneficios: "Formación técnica gratuita de 60 horas en el área de electricidad y electrónica.",
-  costo: "Gratuito",
-  modalidad: "Presencial",
-  ubicacion: "San Lorenzo, Central",
-  fechaLimite: "Consultar disponibilidad de cupos",
-  fechaLimiteISO: "",
-  descripcion: "Capacitación técnica orientada al aprendizaje de procesos de bobinado y mantenimiento de motores eléctricos monofásicos.",
-  enlace: "https://identidad.mtess.gov.py/cursos_disponibles_identidad/cursos_disponibles_view.php?editid1=78354"
-},
-{
-  id: 20,
-  titulo: "Diseño de Instalaciones Eléctricas Domiciliarias",
-  organizacion: "SNPP",
-  categoria: "Capacitaciones",
-  edad: "Desde 18 años",
-  elegibilidad: "Personas de 18 años en adelante.",
-  requisitos: "Consultar requisitos de inscripción y disponibilidad de plazas en el portal del SNPP.",
-  beneficios: "Formación técnica gratuita de 80 horas en instalaciones eléctricas domiciliarias.",
-  costo: "Gratuito",
-  modalidad: "Presencial",
-  ubicacion: "San Lorenzo, Central",
-  fechaLimite: "Consultar disponibilidad de cupos",
-  fechaLimiteISO: "",
-  descripcion: "Curso de formación técnica para adquirir conocimientos sobre el diseño de instalaciones eléctricas en viviendas.",
-  enlace: "https://identidad.mtess.gov.py/cursos_disponibles_identidad/cursos_disponibles__eembucu_view.php?editid1=78359"
-}
-,
 {
     id: 21,
     titulo: "Becas MOFA-Taiwán 2027 — Grado y Posgrado",
@@ -208,6 +156,126 @@ const oportunidades = [
     descripcion: "Programa internacional de becas de educación superior de Taiwán. Para 2027 se ofrecen 35 programas académicos: 5 licenciaturas, 27 maestrías y 3 doctorados en universidades asociadas. Revisá la lista de programas y sus requisitos antes de postular.",
     enlace: "https://www.estudiarentaiwan.org/becas-i2"
 }
+
+{
+    id: 23,
+    titulo: "Global UGRAD 2027–2028 — Intercambio universitario en Estados Unidos",
+    organizacion: "Departamento de Estado de Estados Unidos / World Learning",
+    categoria: "Intercambios",
+    edad: "Tener al menos 18 años cumplidos al 1 de agosto de 2027.",
+    elegibilidad: "Ciudadanos paraguayos que residan en Paraguay y estén matriculados a tiempo completo en una carrera universitaria de grado elegible.",
+    requisitos: "Estar cursando una carrera de grado presencial en un área elegible, contar con al menos un semestre pendiente después del período de intercambio de otoño 2027, demostrar dominio de inglés y presentar la solicitud completa con referencias y ensayos.",
+    beneficios: "Beca de intercambio de un semestre que cubre los principales gastos del programa, incluidos estudios, alojamiento, alimentación, pasajes y seguro, según las condiciones oficiales.",
+    costo: "Gratuito para postulantes.",
+    modalidad: "Presencial",
+    ubicacion: "Estados Unidos.",
+    fechaLimite: "11 de enero de 2027, 23:59 (hora del Este de Estados Unidos).",
+    fechaLimiteISO: "2027-01-11",
+    descripcion: "Convocatoria 2027–2028 del programa Global UGRAD para estudiantes universitarios de países participantes. Es una oportunidad para cursar un semestre académico sin obtener un título en una institución de educación superior estadounidense. Revisá los campos elegibles y todos los criterios antes de postular.",
+    enlace: "https://www.globalugrad.org/apply/"
+},
+{
+    id: 24,
+    titulo: "Certificación en Innovación Global y Emprendimiento — OEA / UDD",
+    organizacion: "Organización de los Estados Americanos (OEA) / Universidad del Desarrollo (Chile)",
+    categoria: "Becas",
+    edad: "Orientada principalmente a profesionales y emprendedores; revisar las condiciones oficiales de elegibilidad.",
+    elegibilidad: "Ciudadanos o residentes permanentes de un Estado miembro de la OEA, excepto Chile, con interés y habilidades en gestión de negocios e innovación.",
+    requisitos: "Presentar una idea o concepto de negocio, CV, identificación oficial y prueba de dominio de inglés. Se requiere disponibilidad mínima de 4,5 horas semanales y demostrar capacidad para cubrir el aporte restante de USD 400.",
+    beneficios: "La OEA y la Universidad del Desarrollo cubren USD 3.400 del costo total del programa. La persona seleccionada aporta USD 400.",
+    costo: "USD 400 para la persona seleccionada.",
+    modalidad: "Virtual, con actividades sincrónicas y asincrónicas.",
+    ubicacion: "En línea; programa ofrecido desde Chile.",
+    fechaLimite: "31 de enero de 2027.",
+    fechaLimiteISO: "2027-01-31",
+    descripcion: "Programa certificado de cuatro meses, del 16 de marzo al 22 de junio de 2027, centrado en innovación global, emprendimiento y desarrollo de negocios. La postulación requiere documentación en inglés y no es una beca de cobertura total.",
+    enlace: "https://becas.mef.gov.py/cooperacion/beca/datalle286/activo"
+},
+{
+    id: 25,
+    titulo: "Becas MEXT 2027 — Entrenamiento docente y Estudios sobre Japón",
+    organizacion: "Ministerio de Educación, Cultura, Deportes, Ciencia y Tecnología de Japón (MEXT) / Embajada del Japón en Paraguay",
+    categoria: "Becas",
+    edad: "Entrenamiento docente: menores de 35 años. Estudios sobre Japón: estudiantes universitarios de ascendencia japonesa; consultar condiciones específicas.",
+    elegibilidad: "Entrenamiento docente: maestros paraguayos en ejercicio con al menos cinco años de experiencia. Estudios sobre Japón: estudiantes universitarios Nikkei con buen conocimiento del idioma japonés.",
+    requisitos: "Presentar los formularios y documentos oficiales y participar del proceso de selección de la Embajada, que puede incluir revisión documental, exámenes y entrevistas. Consultar las bases específicas cuando se abra cada convocatoria.",
+    beneficios: "Cobertura de pasajes de ida y vuelta, alojamiento y estadía, e inscripción y cuotas académicas, conforme a las condiciones de cada beca.",
+    costo: "Gratuito para postulantes.",
+    modalidad: "Presencial",
+    ubicacion: "Japón.",
+    fechaLimite: "Próxima apertura anunciada para enero–febrero de 2027.",
+    fechaLimiteISO: "",
+    descripcion: "La Embajada del Japón confirmó que las convocatorias de Entrenamiento Didáctico y Estudios sobre Japón para estudiantes universitarios Nikkei abrirán entre enero y febrero de 2027. Las becas de grado y posgrado MEXT anunciadas en la misma página tuvieron su inscripción en abril–mayo de 2026 y ya cerraron.",
+    enlace: "https://www.py.emb-japan.go.jp/itpr_ja/00_000105.html"
+},
+{
+    id: 26,
+    titulo: "Becas de grado UNIDA — Convocatoria de marzo 2027",
+    organizacion: "Universidad de la Integración de las Américas (UNIDA) / Secretaría Nacional de la Juventud (SNJ)",
+    categoria: "Becas",
+    edad: "Consultar los criterios que publique la convocatoria de marzo de 2027.",
+    elegibilidad: "Personas interesadas en cursar carreras de grado en la UNIDA. Los requisitos académicos y el proceso de selección para marzo de 2027 aún deben confirmarse.",
+    requisitos: "La SNJ anunció una próxima oferta de becas para marzo de 2027. Consultar directamente con la UNIDA o la SNJ la apertura de postulaciones, carreras disponibles, requisitos y documentación.",
+    beneficios: "La SNJ informó que la UNIDA ofrecerá 165 becas completas para su convocatoria de grado de marzo de 2027. Los detalles de postulación aún no fueron publicados en la fuente consultada.",
+    costo: "Sin costo para las becas completas, sujeto a las bases de la convocatoria.",
+    modalidad: "Según la carrera y la oferta académica.",
+    ubicacion: "Paraguay.",
+    fechaLimite: "Próxima convocatoria: marzo de 2027. Fecha de postulación por anunciar.",
+    fechaLimiteISO: "",
+    descripcion: "Oportunidad anunciada por la Secretaría Nacional de la Juventud dentro de Palma Joven. La cantidad de becas fue comunicada oficialmente, pero todavía se debe confirmar el calendario, las carreras habilitadas y los requisitos para postulantes.",
+    enlace: "https://mediosdelestado.gov.py/ip/2026/09/23/secretaria-de-la-juventud-ofrecera-mas-de-2-600-becas-durante-palma-joven/"
+},
+{
+    id: 27,
+    titulo: "Olimpiada Nacional de Matemática OMAPA 2027",
+    organizacion: "Organización Multidisciplinaria de Apoyo a Profesores y Alumnos (OMAPA)",
+    categoria: "Concursos",
+    edad: "Estudiantes del sistema de educación formal; las categorías y edades dependen del reglamento de cada edición.",
+    elegibilidad: "Alumnos y alumnas matriculados en instituciones educativas del Paraguay, según las categorías y condiciones del reglamento.",
+    requisitos: "Consultar el reglamento y las instrucciones de inscripción de la edición 2027 cuando sean publicados; la participación se organiza por medio de las instituciones educativas.",
+    beneficios: "Participación en rondas de resolución de problemas matemáticos y posibilidad de acceder a instancias de premiación y reconocimiento académico.",
+    costo: "La categoría Juvenil cuenta con apoyo para que estudiantes de instituciones públicas y subvencionadas participen gratuitamente, según las condiciones de OMAPA e ITAIPU.",
+    modalidad: "Entrenamiento y rondas según el calendario oficial de la edición.",
+    ubicacion: "Paraguay.",
+    fechaLimite: "Edición 2027 en preparación; fechas de inscripción por anunciar.",
+    fechaLimiteISO: "",
+    descripcion: "OMAPA confirmó que ya se prepara para la edición 2027 de su Olimpiada Nacional de Matemática. La convocatoria y el calendario de inscripción todavía deben ser publicados; no se presenta como una inscripción abierta.",
+    enlace: "https://www.omapa.org/proyectos/olimpiadas-nacionales-de-matematica/"
+},
+{
+    id: 28,
+    titulo: "Cursos gratuitos y formación profesional — SNPP",
+    organizacion: "Servicio Nacional de Promoción Profesional (SNPP) / Ministerio de Trabajo, Empleo y Seguridad Social",
+    categoria: "Capacitaciones",
+    edad: "La edad mínima depende de cada curso.",
+    elegibilidad: "Personas interesadas que cumplan los requisitos de edad, formación y otros criterios indicados en cada curso.",
+    requisitos: "Consultar el catálogo oficial de cursos disponibles, seleccionar la modalidad y sede, y verificar cupos, fechas y requisitos antes de inscribirse.",
+    beneficios: "Acceso a formación profesional en distintas áreas, modalidades y sedes del país. El catálogo permite consultar edad requerida, fechas, disponibilidad y carga horaria.",
+    costo: "Consultar la ficha de cada curso; la oferta incluye cursos gratuitos.",
+    modalidad: "Presencial, a distancia e híbrida, según el curso.",
+    ubicacion: "Paraguay.",
+    fechaLimite: "Inscripción según fechas y cupos de cada curso.",
+    fechaLimiteISO: "",
+    descripcion: "Catálogo oficial y dinámico del SNPP. Los cursos cambian durante el año, por lo que se recomienda consultar directamente la grilla para ver las capacitaciones con inscripción disponible.",
+    enlace: "https://identidad.mtess.gov.py/cursos_disponibles_identidad/menu.php"
+},
+{
+    id: 29,
+    titulo: "Voluntariado permanente — TECHO Paraguay",
+    organizacion: "TECHO Paraguay",
+    categoria: "Voluntariados",
+    edad: "Abierto a personas interesadas; las actividades y campañas pueden establecer condiciones específicas.",
+    elegibilidad: "Personas interesadas en colaborar con iniciativas comunitarias. La organización señala que su enfoque de voluntariado está especialmente orientado a jóvenes.",
+    requisitos: "Completar el registro en el sitio oficial o comunicarse con la oficina de TECHO para conocer las actividades y condiciones vigentes.",
+    beneficios: "Experiencia de participación comunitaria, colaboración con equipos y aprendizaje vinculado al trabajo social.",
+    costo: "La inscripción al voluntariado es gratuita; algunas actividades puntuales pueden tener condiciones logísticas propias.",
+    modalidad: "Presencial, según las actividades disponibles.",
+    ubicacion: "Paraguay, según la presencia y las actividades de TECHO.",
+    fechaLimite: "Inscripción permanente; actividades sujetas a calendario.",
+    fechaLimiteISO: "",
+    descripcion: "Programa de voluntariado de TECHO Paraguay. La organización permite inscribirse durante todo el año y promueve la participación juvenil en actividades comunitarias.",
+    enlace: "https://paraguay.techo.org/voluntariado/"
+},
 ];
 // TEMAS E INTERESES DE CADA OPORTUNIDAD
 
@@ -233,7 +301,14 @@ const temasPorOportunidad = {
     19: ["Ingeniería", "Electrónica", "Tecnología", "Desarrollo profesional"],
     20: ["Ingeniería", "Electrónica", "Tecnología", "Desarrollo profesional"],
     21: ["Estudios internacionales", "Ingeniería", "Ciencia", "Tecnología", "Estudios universitarios"],
-    22: ["Estudios internacionales", "Ingeniería", "Ciencia", "Tecnología", "Estudios universitarios"]
+    22: ["Estudios internacionales", "Ingeniería", "Ciencia", "Tecnología", "Estudios universitarios"],
+    23: ["Estudios internacionales", "Educación", "Liderazgo", "Estudios universitarios"],
+    24: ["Emprendimiento", "Innovación", "Desarrollo profesional", "Estudios internacionales"],
+    25: ["Estudios internacionales", "Educación", "Cultura", "Estudios universitarios"],
+    26: ["Educación", "Estudios universitarios"],
+    27: ["Educación", "Ciencia", "Matemáticas", "Concursos"],
+    28: ["Desarrollo profesional", "Tecnología", "Habilidades digitales", "Educación"],
+    29: ["Comunidad y voluntariado", "Impacto social", "Liderazgo"]
 };
 
 oportunidades.forEach(function (oportunidad) {
