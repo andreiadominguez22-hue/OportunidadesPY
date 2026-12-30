@@ -276,6 +276,41 @@ const oportunidades = [
     descripcion: "Programa de voluntariado de TECHO Paraguay. La organización permite inscribirse durante todo el año y promueve la participación juvenil en actividades comunitarias.",
     enlace: "https://paraguay.techo.org/voluntariado/"
 },
+
+{
+    id: 30,
+    titulo: "Hackathon K-Innovation 2027 — Tecnología para transformar comunidades",
+    organizacion: "Centro de Innovación TIC — Facultad Politécnica, Universidad Nacional de Asunción",
+    categoria: "Concursos",
+    edad: "No se indica una edad específica; dirigido a estudiantes universitarios de grado.",
+    elegibilidad: "Estudiantes de grado de universidades públicas y privadas de Paraguay. Se puede presentar una propuesta individual inicialmente; si es seleccionada, se debe conformar un equipo de 3 a 5 integrantes dentro del plazo indicado.",
+    requisitos: "Presentar una idea de solución tecnológica a un desafío comunitario. Las propuestas pueden abordar educación, salud, movilidad, ambiente, agricultura, gobierno digital o energía. Revisar las bases y el formulario oficial.",
+    beneficios: "Mentorías para desarrollar un prototipo y oportunidad de presentar la solución en el Demo Day. Se anuncian premios por equipo en equipamiento tecnológico: USD 2.000, USD 1.500, USD 1.000 y USD 500, según la categoría de premiación.",
+    costo: "No se informa costo de inscripción en la convocatoria consultada.",
+    modalidad: "Desarrollo de propuestas y mentorías según el cronograma; Demo Day presencial.",
+    ubicacion: "Centro de Innovación TIC de la Facultad Politécnica, UNA.",
+    fechaLimite: "7 de febrero de 2027.",
+    fechaLimiteISO: "2027-02-07",
+    descripcion: "Hackathon organizado por el Centro de Innovación TIC de la FP-UNA para convertir ideas en prototipos que respondan a problemas de la comunidad. La convocatoria está dirigida exclusivamente a estudiantes universitarios de grado; egresados, docentes y estudiantes de posgrado pueden participar como mentores o líderes, no como concursantes.",
+    enlace: "https://cit.pol.una.py/hackathon27/"
+},
+{
+    id: 31,
+    titulo: "Campalma 2027 — Encuentro creativo para jóvenes",
+    organizacion: "Campalma — Campamento independiente y sin fines de lucro",
+    categoria: "Capacitaciones",
+    edad: "Jóvenes de 14 a 17 años.",
+    elegibilidad: "Jóvenes mujeres de 14 a 17 años. Se reciben participantes de todas las creencias religiosas; el programa mantiene un enfoque y actividades basados en principios de la tradición SUD.",
+    requisitos: "Completar el formulario de postulación y, si se es seleccionada, cumplir al menos 10 horas de servicio comunitario antes del encuentro. Consultar con la organización los detalles logísticos y las condiciones para participantes menores de edad.",
+    beneficios: "Participación gratuita en un encuentro de tres días con talleres de arte, manualidades y música, actividades en la naturaleza, reflexión grupal y un proyecto de servicio.",
+    costo: "Gratuito; se solicita completar 10 horas de servicio comunitario antes del encuentro.",
+    modalidad: "Presencial",
+    ubicacion: "Ñande Mariópolis, Mariano Roque Alonso, Paraguay.",
+    fechaLimite: "1 de febrero de 2027.",
+    fechaLimiteISO: "2027-02-01",
+    descripcion: "Encuentro creativo de tres días, del 26 al 28 de febrero de 2027, para jóvenes mujeres de 14 a 17 años. El programa combina arte, música, naturaleza, servicio y actividades de reflexión en un ambiente centrado en la fe. Es un programa independiente y sin fines de lucro.",
+    enlace: "https://campalma.org/"
+},
 ];
 // TEMAS E INTERESES DE CADA OPORTUNIDAD
 
@@ -308,7 +343,9 @@ const temasPorOportunidad = {
     26: ["Educación", "Estudios universitarios"],
     27: ["Educación", "Ciencia", "Matemáticas", "Concursos"],
     28: ["Desarrollo profesional", "Tecnología", "Habilidades digitales", "Educación"],
-    29: ["Comunidad y voluntariado", "Impacto social", "Liderazgo"]
+    29: ["Comunidad y voluntariado", "Impacto social", "Liderazgo"],
+    30: ["Tecnología", "Innovación", "Ingeniería", "Ciencia", "Concursos"],
+    31: ["Arte y cultura", "Música", "Comunidad y voluntariado", "Liderazgo"]
 };
 
 oportunidades.forEach(function (oportunidad) {
