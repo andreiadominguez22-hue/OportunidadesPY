@@ -85,7 +85,7 @@ const oportunidades = [
     fechaLimiteISO: "",
     descripcion: "Plataforma oficial de formación de SINAFOCAL que ya presenta una sección de cursos autogestionados 2027. Revisá el catálogo para conocer los contenidos disponibles, requisitos y cupos.",
     enlace: "https://cursos.sinafocal.gov.py/"
-}
+},
 {
     id: 14,
     titulo: "Campus Virtual MITIC — Cursos gratuitos de tecnología",
@@ -155,7 +155,7 @@ const oportunidades = [
     fechaLimiteISO: "2027-03-15",
     descripcion: "Programa internacional de becas de educación superior de Taiwán. Para 2027 se ofrecen 35 programas académicos: 5 licenciaturas, 27 maestrías y 3 doctorados en universidades asociadas. Revisá la lista de programas y sus requisitos antes de postular.",
     enlace: "https://www.estudiarentaiwan.org/becas-i2"
-}
+},
 
 {
     id: 23,
