@@ -568,7 +568,7 @@ const temasPorOportunidad = {
     28: ["Desarrollo profesional", "Tecnología", "Habilidades digitales", "Educación"],
     29: ["Comunidad y voluntariado", "Impacto social", "Liderazgo"],
     30: ["Tecnología", "Innovación", "Ingeniería", "Ciencia", "Concursos"],
-    31: ["Arte y cultura", "Música", "Comunidad y voluntariado", "Liderazgo"]
+    31: ["Arte y cultura", "Música", "Comunidad y voluntariado", "Liderazgo"],
 
     32: ["Emprendimiento", "Innovación", "Tecnología", "Desarrollo profesional"],
     33: ["Educación", "Becas", "Desarrollo profesional"],
