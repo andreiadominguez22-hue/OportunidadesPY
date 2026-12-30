@@ -88,21 +88,21 @@ const oportunidades = [
 },
 {
     id: 14,
-    titulo: "Campus Virtual MITIC",
+    titulo: "Campus Virtual MITIC — Cursos gratuitos de tecnología",
     organizacion: "Ministerio de Tecnologías de la Información y Comunicación (MITIC)",
     categoria: "Capacitaciones",
-    edad: "Público general, según los requisitos del curso.",
-    elegibilidad: "Personas interesadas en desarrollar habilidades tecnológicas y digitales.",
-    requisitos: "Crear una cuenta en la plataforma y cumplir las actividades de cada curso.",
-    beneficios: "Acceso a cursos virtuales sobre herramientas digitales, programación, marketing y otras competencias tecnológicas. Verificar si cada curso ofrece certificación.",
+    edad: "Público general, según los requisitos de cada curso.",
+    elegibilidad: "Personas interesadas en desarrollar habilidades tecnológicas y digitales que cumplan los requisitos del curso elegido.",
+    requisitos: "Crear una cuenta en la plataforma y revisar las condiciones de inscripción de cada curso.",
+    beneficios: "Acceso gratuito a cursos virtuales de formación digital. En noviembre de 2026, el MITIC anunció siete nuevos cursos sobre inteligencia artificial, análisis de datos y ciberseguridad. Verificar en el portal cuáles tienen inscripción disponible y si ofrecen certificado.",
     costo: "Gratuito en los cursos disponibles sin costo.",
     modalidad: "Virtual",
     ubicacion: "Paraguay.",
-    fechaLimite: "Según disponibilidad de los cursos",
+    fechaLimite: "Inscripción permanente, según disponibilidad de cada curso",
     fechaLimiteISO: "",
-    descripcion: "Espacio de formación virtual que permite desarrollar competencias digitales y tecnológicas mediante cursos y recursos educativos.",
+    descripcion: "Plataforma estatal de formación virtual del MITIC. Su oferta incluye cursos autogestionados sobre programación, herramientas digitales, inteligencia artificial, análisis de datos y seguridad digital. La disponibilidad puede variar.",
     enlace: "https://cursos.gov.py/"
-},
+}
 {
     id: 15,
     titulo: "EmpleaPy Joven",
@@ -173,7 +173,41 @@ const oportunidades = [
   descripcion: "Curso de formación técnica para adquirir conocimientos sobre el diseño de instalaciones eléctricas en viviendas.",
   enlace: "https://identidad.mtess.gov.py/cursos_disponibles_identidad/cursos_disponibles__eembucu_view.php?editid1=78359"
 }
-
+,
+{
+    id: 21,
+    titulo: "Becas MOFA-Taiwán 2027 — Grado y Posgrado",
+    organizacion: "Gobierno de Taiwán / Embajada de Taiwán en Paraguay",
+    categoria: "Becas",
+    edad: "No se especifica una edad máxima en la información consultada. Para grado se requiere haber concluido la Educación Media; para posgrado, contar con título universitario.",
+    elegibilidad: "Ciudadanos paraguayos que cumplan los requisitos académicos del nivel al que desean postular y las condiciones de la guía oficial.",
+    requisitos: "Presentar la documentación académica y personal indicada en las bases oficiales. Los postulantes a programas de grado STEM deben revisar el requisito del examen de conocimientos en Matemáticas y su inscripción previa.",
+    beneficios: "Beca para cursar estudios superiores en Taiwán. La cobertura y el estipendio dependen del nivel y las condiciones establecidas en la guía oficial.",
+    costo: "Gratuito.",
+    modalidad: "Presencial",
+    ubicacion: "Taiwán.",
+    fechaLimite: "26 de febrero de 2027. Inscripción al examen de Matemáticas para grado STEM: hasta el 3 de febrero de 2027.",
+    fechaLimiteISO: "2027-02-26",
+    descripcion: "Convocatoria 2027 del Gobierno de Taiwán para estudios de grado y posgrado, con programas en áreas de Ciencia, Tecnología, Ingeniería y Matemáticas. Revisá las bases para confirmar carreras disponibles, requisitos y documentación.",
+    enlace: "https://www.estudiarentaiwan.org/becas-i2"
+},
+{
+    id: 22,
+    titulo: "Becas TaiwanICDF 2027 — Grado y Posgrado",
+    organizacion: "Fondo de Cooperación y Desarrollo Internacional de Taiwán (TaiwanICDF) / Embajada de Taiwán en Paraguay",
+    categoria: "Becas",
+    edad: "No especificada en el resumen oficial. Los requisitos académicos dependen del programa elegido.",
+    elegibilidad: "Ciudadanos paraguayos que hayan concluido la Educación Media para programas de grado o cuenten con título universitario para programas de posgrado, y que cumplan las condiciones de la universidad asociada.",
+    requisitos: "Postular en línea, presentar la documentación académica requerida y cumplir los requisitos de admisión y dominio de inglés del programa seleccionado. Consultar la guía oficial para condiciones específicas.",
+    beneficios: "Cobertura de matrícula, pasajes aéreos, alojamiento, seguro, libros y estipendio mensual, conforme a las reglas del programa.",
+    costo: "Gratuito.",
+    modalidad: "Presencial, con una opción de maestría en modalidad e-learning.",
+    ubicacion: "Taiwán / modalidad virtual para el programa e-learning disponible.",
+    fechaLimite: "15 de marzo de 2027 (hora de Taiwán).",
+    fechaLimiteISO: "2027-03-15",
+    descripcion: "Programa internacional de becas de educación superior de Taiwán. Para 2027 se ofrecen 35 programas académicos: 5 licenciaturas, 27 maestrías y 3 doctorados en universidades asociadas. Revisá la lista de programas y sus requisitos antes de postular.",
+    enlace: "https://www.estudiarentaiwan.org/becas-i2"
+}
 ];
 // TEMAS E INTERESES DE CADA OPORTUNIDAD
 
@@ -197,7 +231,9 @@ const temasPorOportunidad = {
     17: ["Educación", "Estudios universitarios"],
     18: ["Gastronomía", "Emprendimiento", "Desarrollo profesional"],
     19: ["Ingeniería", "Electrónica", "Tecnología", "Desarrollo profesional"],
-    20: ["Ingeniería", "Electrónica", "Tecnología", "Desarrollo profesional"]
+    20: ["Ingeniería", "Electrónica", "Tecnología", "Desarrollo profesional"],
+    21: ["Estudios internacionales", "Ingeniería", "Ciencia", "Tecnología", "Estudios universitarios"],
+    22: ["Estudios internacionales", "Ingeniería", "Ciencia", "Tecnología", "Estudios universitarios"]
 };
 
 oportunidades.forEach(function (oportunidad) {
